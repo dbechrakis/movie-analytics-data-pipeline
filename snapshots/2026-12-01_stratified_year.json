@@ -1,0 +1,128 @@
+{
+  "generated_at": "2026-12-01T23:56:59+00:00",
+  "sampling": "stratified_year",
+  "movies_ingested": 440,
+  "movies_after_staging_filters": 429,
+  "share_dropped_by_staging_filters": 0.025,
+  "release_years": [
+    2005,
+    2026
+  ],
+  "min_vote_count": 2395,
+  "min_revenue": 480678.0,
+  "avg_rating": 7.27,
+  "roi_mean": 6.4777,
+  "roi_median": 3.2457,
+  "total_revenue": 229258469178.0,
+  "genres_with_at_least_10_movies": [
+    {
+      "genre": "Horror",
+      "movies": 33,
+      "roi_mean": 31.93,
+      "roi_median": 4.6,
+      "avg_rating": 7.24
+    },
+    {
+      "genre": "Thriller",
+      "movies": 100,
+      "roi_mean": 12.63,
+      "roi_median": 3.45,
+      "avg_rating": 7.23
+    },
+    {
+      "genre": "Romance",
+      "movies": 38,
+      "roi_mean": 8.26,
+      "roi_median": 5.87,
+      "avg_rating": 7.17
+    },
+    {
+      "genre": "History",
+      "movies": 13,
+      "roi_mean": 7.22,
+      "roi_median": 3.46,
+      "avg_rating": 7.88
+    },
+    {
+      "genre": "Mystery",
+      "movies": 30,
+      "roi_mean": 6.93,
+      "roi_median": 3.47,
+      "avg_rating": 7.34
+    },
+    {
+      "genre": "Drama",
+      "movies": 108,
+      "roi_mean": 6.86,
+      "roi_median": 4.2,
+      "avg_rating": 7.57
+    },
+    {
+      "genre": "Animation",
+      "movies": 56,
+      "roi_mean": 5.67,
+      "roi_median": 3.63,
+      "avg_rating": 7.53
+    },
+    {
+      "genre": "Comedy",
+      "movies": 105,
+      "roi_mean": 5.24,
+      "roi_median": 3.86,
+      "avg_rating": 7.29
+    },
+    {
+      "genre": "War",
+      "movies": 13,
+      "roi_mean": 4.85,
+      "roi_median": 3.46,
+      "avg_rating": 7.66
+    },
+    {
+      "genre": "Family",
+      "movies": 62,
+      "roi_mean": 4.3,
+      "roi_median": 3.63,
+      "avg_rating": 7.34
+    },
+    {
+      "genre": "Fantasy",
+      "movies": 89,
+      "roi_mean": 3.82,
+      "roi_median": 2.82,
+      "avg_rating": 7.08
+    },
+    {
+      "genre": "Adventure",
+      "movies": 204,
+      "roi_mean": 3.56,
+      "roi_median": 2.99,
+      "avg_rating": 7.15
+    },
+    {
+      "genre": "Science Fiction",
+      "movies": 150,
+      "roi_mean": 3.54,
+      "roi_median": 2.56,
+      "avg_rating": 7.17
+    },
+    {
+      "genre": "Crime",
+      "movies": 47,
+      "roi_mean": 3.42,
+      "roi_median": 3.27,
+      "avg_rating": 7.41
+    },
+    {
+      "genre": "Action",
+      "movies": 207,
+      "roi_mean": 3.2,
+      "roi_median": 2.66,
+      "avg_rating": 7.12
+    }
+  ],
+  "dbt_tests": {
+    "passed": 13,
+    "total": 13
+  }
+}
