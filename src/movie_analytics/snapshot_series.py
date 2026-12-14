@@ -1,4 +1,4 @@
-"""Tabulate the dated snapshot summaries so that the README table is generated and never typed by hand."""
+"""Tabulate the dated snapshot summaries so that the DETAILS.md table is generated and never typed by hand."""
 
 import argparse
 import json
@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SNAPSHOT_DIR = ROOT / "snapshots"
-README = ROOT / "README.md"
+README = ROOT / "DETAILS.md"
 START = "<!-- snapshot-series:start -->"
 END = "<!-- snapshot-series:end -->"
 HEADER = (
