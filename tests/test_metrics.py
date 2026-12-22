@@ -20,6 +20,13 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(result.loc["Drama", "avg_roi"], 2.0)
         self.assertEqual(result.loc["Comedy", "total_films"], 1)
 
+    def test_one_extreme_film_moves_the_mean_and_not_the_median(self):
+        roi = [1.0, 2.0, 3.0, 400.0, 2.5]
+        frame = pd.DataFrame([dict(movie_id=i, genre_name="Horror", decade=2020, vote_average=6.0, roi=r) for i, r in enumerate(roi)])
+        row = genre_decade_summary(frame).iloc[0]
+        self.assertEqual(row["median_roi"], 2.5)
+        self.assertAlmostEqual(row["avg_roi"], 81.7)
+
     def test_summary_deduplicates_movie_genre_pairs(self):
         duplicated = pd.DataFrame(
             [
