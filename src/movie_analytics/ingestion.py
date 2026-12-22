@@ -18,6 +18,14 @@ from movie_analytics.sampling import Sampling
 
 TMDB_BASE_URL = "https://api.themoviedb.org/3"
 
+MAX_ATTEMPTS = 5
+MAX_WAIT_SECONDS = 60.0
+
+
+class TmdbError(RuntimeError):
+    """A TMDB request that did not succeed. The message never holds the key."""
+
+
 Fetch = Callable[[str, str, dict[str, Any] | None], dict[str, Any]]
 
 
@@ -26,18 +34,37 @@ def tmdb_get(
     api_key: str,
     params: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Request one TMDB endpoint and return its decoded JSON payload."""
-    request_params = {"api_key": api_key}
-    if params:
-        request_params.update(params)
+    """Request one TMDB endpoint and return its decoded JSON payload.
 
-    response = requests.get(
-        f"{TMDB_BASE_URL}{path}",
-        params=request_params,
-        timeout=30,
-    )
-    response.raise_for_status()
-    return response.json()
+    A 429, a server error or a lost connection is tried again. An API key has to travel in the URL, which requests repeats
+    in its error messages, so errors are raised with the path only. A read access token goes in a header.
+    """
+    request_params, headers = dict(params or {}), {}
+    if api_key.startswith("eyJ"):
+        headers["Authorization"] = f"Bearer {api_key}"
+    else:
+        request_params["api_key"] = api_key
+
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        wait = 2.0 ** (attempt - 1)
+        try:
+            response = requests.get(
+                f"{TMDB_BASE_URL}{path}", params=request_params, headers=headers, timeout=30
+            )
+        except (requests.ConnectionError, requests.Timeout) as exc:
+            problem = type(exc).__name__
+        else:
+            if response.ok:
+                return response.json()
+            problem = f"HTTP {response.status_code}"
+            if response.status_code != 429 and response.status_code < 500:
+                break
+            retry_after = response.headers.get("Retry-After", "")
+            if retry_after.isdigit():
+                wait = min(float(retry_after), MAX_WAIT_SECONDS)
+        if attempt < MAX_ATTEMPTS:
+            time.sleep(wait)
+    raise TmdbError(f"TMDB request {path} failed after {attempt} attempt(s): {problem}")
 
 
 @dlt.resource(name="genres", write_disposition="replace", primary_key="id")
