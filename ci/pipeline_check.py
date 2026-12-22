@@ -14,14 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "ci"))
 
+import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 from sqlalchemy import create_engine, text  # noqa: E402
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
 from fake_tmdb import fake_get  # noqa: E402
 from movie_analytics import snapshot  # noqa: E402
-from movie_analytics.dashboard import SAMPLE_NOTICES  # noqa: E402
+from movie_analytics.dashboard import SAMPLE_NOTICES, load_data  # noqa: E402
 from movie_analytics.ingestion import run_pipeline  # noqa: E402
+from movie_analytics.metrics import genre_decade_summary  # noqa: E402
 
 PROFILES = {
     "revenue": {"TMDB_MAX_PAGES": "2", "expected": 40},
@@ -64,6 +66,11 @@ def check(profile, settings):
     assert scalar(engine, "select count(distinct sampling) from raw.movies") == 1
     assert scalar(engine, "select min(sampling) from raw.movies") == profile
     assert scalar(engine, "select count(*) from analytics.genre_decade_summary") > 0
+    # The mart in SQL and the dashboard's own aggregation in pandas must give the same table.
+    st.cache_data.clear()  # load_data is cached, and the previous profile's rows must not be compared
+    mart = pd.read_sql("select * from analytics.genre_decade_summary", engine).set_index(["genre_name", "decade"]).sort_index()
+    page_table = genre_decade_summary(load_data()).set_index(["genre_name", "decade"]).sort_index()
+    pd.testing.assert_frame_equal(mart[page_table.columns], page_table, check_dtype=False, atol=0.006, rtol=0)
 
     result = snapshot.build_snapshot(engine, ROOT / "dbt" / "target" / "run_results.json")
     assert result["sampling"] == profile
