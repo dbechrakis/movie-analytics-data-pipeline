@@ -56,3 +56,9 @@ Other changes: the staging model passes `sampling` through with an `accepted_val
 
 - `requirements.txt` held lower bounds only, so a rerun in a later year might not build. It now pins the versions that a clean Python 3.12 environment resolved on 2026-11-14 from those bounds.
 - With those versions installed, the 26 unit tests pass. Not rerun: the PostgreSQL load, `dbt run` and `dbt test`, and the dashboard, which need a database and a TMDB key. The pins are therefore verified for the Python tests and not for the full pipeline. The monthly refresh workflow is the first full check.
+
+## The README numbers are now checked, 2026-12-22
+
+- `ci/verify_evidence.py` parsed the files but compared no number. It now rebuilds the README table, the 78% and the Horror figures from the first snapshot of each profile, and checks that every snapshot day has both profiles, the same gap and 13 of 13 dbt tests.
+- It found one error: the leading genres by median ROI in the revenue sample are Comedy, Animation, Family, in that order. The README had Animation first, which is the order by mean.
+- Not rerun: the pipeline, dbt and the dashboard.

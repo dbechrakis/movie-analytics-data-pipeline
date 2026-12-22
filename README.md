@@ -12,11 +12,11 @@ Most quick analyses pull the highest-grossing films. That selects on the outcome
 
 | Sample | Films | Median ROI | Genres leading on median ROI |
 |---|---:|---:|---|
-| Top films by revenue | 100 | **5.79** | Animation, Comedy, Family |
+| Top films by revenue | 100 | **5.79** | Comedy, Animation, Family |
 | Most-voted films of each year | 429 | **3.25** | Romance, Horror, Drama |
 
 - **Picking by revenue inflates the median ROI by 78%** and reshuffles the genre ranking.
-- **The gap holds across four dated snapshots,** with 13 of 13 dbt tests passing on each.
+- **The gap holds in every dated snapshot since 31 October 2026,** with 13 of 13 dbt tests passing on each.
 - **Means mislead here.** Horror's mean ROI is 33.6 against a median of 4.41, driven by a few low-budget hits.
 
 ROI here is a gross proxy: revenue minus production budget, over budget. It ignores marketing and distribution, so it is not investor return.
@@ -49,7 +49,7 @@ streamlit run app/streamlit_app.py
 
 ## Limits
 
-- Four snapshots of a slowly changing source are not independent replications.
+- Monthly snapshots of a slowly changing source are not independent replications.
 - Films without a reported budget or revenue are dropped, and they are not missing at random.
 - Each run replaces the raw tables. Only the dated aggregates in `snapshots/` keep history.
 
