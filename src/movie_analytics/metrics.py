@@ -3,7 +3,7 @@
 import pandas as pd
 
 
-SUMMARY_COLUMNS = ["genre_name", "decade", "total_films", "avg_rating", "avg_roi"]
+SUMMARY_COLUMNS = ["genre_name", "decade", "total_films", "avg_rating", "median_roi", "avg_roi"]
 
 
 def genre_decade_summary(filtered: pd.DataFrame) -> pd.DataFrame:
@@ -17,6 +17,7 @@ def genre_decade_summary(filtered: pd.DataFrame) -> pd.DataFrame:
         .agg(
             total_films=("movie_id", "nunique"),
             avg_rating=("vote_average", "mean"),
+            median_roi=("roi", "median"),
             avg_roi=("roi", "mean"),
         )
         .sort_values(["decade", "genre_name"])

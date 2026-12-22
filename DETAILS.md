@@ -12,6 +12,8 @@ An end-to-end analytics product that turns TMDB API data into tested analytical 
 
 ![Streamlit dashboard on the 2026-10-05 TMDB snapshot](docs/dashboard-preview.png)
 
+*Taken before 2026-12-22, when the genre chart still ranked by average ROI. It now ranks by median.*
+
 *Screenshot of the running Streamlit dashboard on the TMDB snapshot ingested 2026-10-05, with the default filters (five genres, all decades, at least 100 votes).*
 
 ## Decision in 60 seconds
@@ -59,7 +61,7 @@ Every movie in this sample reported at least $858 million in revenue, so these f
 
 Movie-performance analysis is often built directly on raw API responses, which makes metric definitions, filtering, and repeated analysis inconsistent. This project creates a reproducible path from source data to business-facing analysis so users can investigate:
 
-- which genres show the strongest average gross ROI proxy;
+- which genres show the strongest median gross ROI proxy;
 - how ratings vary across release periods;
 - how reported production budget relates to reported revenue;
 - how conclusions change across genres, decades, and vote-count thresholds.
@@ -170,7 +172,7 @@ CI lints application code, validates committed evidence, runs the regression sui
 The Streamlit interface provides:
 
 - movie-count, average-rating, and highest-grossing KPIs;
-- genre ranking by average gross ROI proxy;
+- genre ranking by median gross ROI proxy, with the average on hover;
 - average-rating trends by release year;
 - budget-versus-revenue exploration on logarithmic scales;
 - genre, decade, and minimum-vote filters;

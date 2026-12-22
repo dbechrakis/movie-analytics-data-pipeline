@@ -62,3 +62,9 @@ Other changes: the staging model passes `sampling` through with an `accepted_val
 - `ci/verify_evidence.py` parsed the files but compared no number. It now rebuilds the README table, the 78% and the Horror figures from the first snapshot of each profile, and checks that every snapshot day has both profiles, the same gap and 13 of 13 dbt tests.
 - It found one error: the leading genres by median ROI in the revenue sample are Comedy, Animation, Family, in that order. The README had Animation first, which is the order by mean.
 - Not rerun: the pipeline, dbt and the dashboard.
+
+## The median joins the mart, 2026-12-22
+
+- The README says that the mean ROI misleads, but the mart and the dashboard's genre chart showed only the mean. `genre_decade_summary` now has `median_roi` next to `avg_roi`, and the chart ranks genres by the median with the mean on hover.
+- `ci/pipeline_check.py` now compares the dbt mart with the dashboard's own pandas table, row by row. Both agree on the two synthetic samples, run locally on PostgreSQL 16 and in CI.
+- Not rerun: ingestion from the real TMDB. The dashboard screenshot is from the 2026-10-05 snapshot and still shows the ranking by mean.

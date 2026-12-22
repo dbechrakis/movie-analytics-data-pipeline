@@ -37,6 +37,7 @@ select
     decade,
     count(distinct movie_id)::integer as total_films,
     round(avg(vote_average)::numeric, 2) as avg_rating,
+    round((percentile_cont(0.5) within group (order by roi))::numeric, 4) as median_roi,
     round(avg(roi)::numeric, 4) as avg_roi
 from joined
 group by genre_name, decade
