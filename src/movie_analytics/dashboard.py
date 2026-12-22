@@ -155,8 +155,8 @@ def main() -> None:
     st.divider()
     bar_data = (
         filtered.groupby("genre_name", as_index=False)
-        .agg(avg_roi=("roi", "mean"), films=("movie_id", "nunique"))
-        .sort_values("avg_roi", ascending=False)
+        .agg(median_roi=("roi", "median"), avg_roi=("roi", "mean"), films=("movie_id", "nunique"))
+        .sort_values("median_roi", ascending=False)
         .head(10)
     )
     trend_data = (
@@ -167,15 +167,16 @@ def main() -> None:
 
     left, right = st.columns(2)
     with left:
-        st.subheader("Top 10 genres by average ROI")
+        st.subheader("Top 10 genres by median ROI")
         st.plotly_chart(
             px.bar(
                 bar_data,
-                x="avg_roi",
+                x="median_roi",
                 y="genre_name",
                 orientation="h",
                 color="films",
-                labels={"avg_roi": "Average ROI", "genre_name": "Genre", "films": "Films"},
+                hover_data=["avg_roi"],
+                labels={"median_roi": "Median ROI", "avg_roi": "Average ROI", "genre_name": "Genre", "films": "Films"},
             ).update_layout(yaxis={"categoryorder": "total ascending"}),
             width="stretch",
         )
