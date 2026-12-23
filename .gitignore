@@ -20,3 +20,4 @@ dbt/.user.yml
 *.db
 
 .ipynb_checkpoints/
+_site/

@@ -20,7 +20,9 @@ models:
       - name: vote_average
         description: TMDB average vote score from 0 to 10.
       - name: budget
+        description: Production budget in US dollars as reported on TMDB. Values below min_reported_usd are placeholders and are dropped.
       - name: revenue
+        description: Box office revenue in US dollars as reported on TMDB, with the same floor.
       - name: sampling
         description: Sampling profile that selected the film, revenue or stratified_year.
         tests:
@@ -28,16 +30,37 @@ models:
           - accepted_values:
               values: ['revenue', 'stratified_year']
       - name: roi
+        description: Revenue minus budget, over budget. Marketing and distribution are not included, so it is not investor return.
         tests:
           - not_null
 
   - name: genre_decade_summary
-    description: Movie analytics mart grouped by genre and release decade.
+    description: Movie analytics mart grouped by genre and release decade. A film counts once in each of its genres.
     columns:
       - name: genre_name
+        description: TMDB genre.
         tests:
           - not_null
       - name: decade
+        description: First year of the release decade.
         tests:
           - not_null
       - name: total_films
+        description: Distinct films in the group. Read the other columns with care when it is small.
+      - name: avg_rating
+        description: Mean TMDB vote score.
+      - name: median_roi
+        description: Median of roi. The figure to quote, because a few low-budget hits pull the mean up.
+      - name: avg_roi
+        description: Mean of roi.
+
+exposures:
+  - name: dashboard
+    label: Streamlit dashboard
+    type: dashboard
+    description: Reads the cleaned films. CI checks that its genre table equals the mart.
+    depends_on:
+      - ref('stg_movies')
+      - source('raw', 'genres')
+    owner:
+      name: Dimitris Bechrakis
