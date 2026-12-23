@@ -68,3 +68,8 @@ Other changes: the staging model passes `sampling` through with an `accepted_val
 - The README says that the mean ROI misleads, but the mart and the dashboard's genre chart showed only the mean. `genre_decade_summary` now has `median_roi` next to `avg_roi`, and the chart ranks genres by the median with the mean on hover.
 - `ci/pipeline_check.py` now compares the dbt mart with the dashboard's own pandas table, row by row. Both agree on the two synthetic samples, run locally on PostgreSQL 16 and in CI.
 - Not rerun: ingestion from the real TMDB. The dashboard screenshot is from the 2026-10-05 snapshot and still shows the ranking by mean.
+
+## A public page and the dbt docs, 2026-12-23
+
+- `scripts/build_site.py` builds a page from the committed snapshot summaries, and `.github/workflows/pages.yml` publishes it with the dbt docs. It runs again after each monthly snapshot. The docs are generated on the synthetic TMDB, so they show structure and tests, not findings.
+- Every column of the mart now has a description. No model, test or snapshot changed.

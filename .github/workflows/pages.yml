@@ -1,0 +1,68 @@
+# Publishes the page in site/ with the snapshot summaries and the dbt docs.
+# The docs need a database with the tables in it, so the pipeline first runs on the synthetic TMDB.
+name: Pages
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'snapshots/**', 'dbt/**', 'scripts/build_site.py', 'docs/tmdb-logo.svg', '.github/workflows/pages.yml']
+  # A commit made by the monthly job does not start other workflows, so listen for the job itself.
+  workflow_run:
+    workflows: [Refresh TMDB snapshots]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      POSTGRES_HOST: localhost
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: itc6050
+          POSTGRES_PASSWORD: itc6050
+          POSTGRES_DB: movies
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U itc6050"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Fill the database from the synthetic TMDB
+        run: python ci/pipeline_check.py
+      - name: Generate the dbt docs
+        run: cd dbt && dbt docs generate --static --profiles-dir .
+      - name: Build the site
+        run: |
+          python scripts/build_site.py
+          test -s _site/dbt/index.html
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
