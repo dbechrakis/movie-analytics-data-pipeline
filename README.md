@@ -4,6 +4,8 @@
 
 **Which film genres pay back their budget? It depends on which films you look at.** An end-to-end pipeline from the TMDB API to PostgreSQL, tested dbt models and a Streamlit dashboard, built to measure how a common sampling shortcut distorts the answer.
 
+**[See the two samples side by side](https://dbechrakis.github.io/movie-analytics-data-pipeline/)** · [dbt docs](https://dbechrakis.github.io/movie-analytics-data-pipeline/dbt/)
+
 ![Streamlit dashboard on a TMDB snapshot](docs/dashboard-preview.png)
 
 ## The finding

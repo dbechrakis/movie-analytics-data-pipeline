@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which films did you count?</title>
+<meta name="description" content="The same question asked of two samples of films: how much a typical film earns back on its budget, by genre. Picking the top earners changes the answer.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pick the top earners and films look like a better bet">
+<meta property="og:description" content="How much a typical film earns back on its budget, by genre, in two samples of films from TMDB.">
+<meta property="og:url" content="https://dbechrakis.github.io/movie-analytics-data-pipeline/">
+<meta property="og:image" content="https://dbechrakis.github.io/movie-analytics-data-pipeline/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <h1>Pick the top earners and films look like a better bet</h1>
+  <p>The median film among the top earners made back <strong id="top"></strong> times its budget on top of the budget itself. Among the most-voted films of each year it was <strong id="typical"></strong>. Same source, same code, different films.</p>
+</header>
+<main>
+  <section class="band" aria-labelledby="chart-title">
+    <h2 id="chart-title">Return on budget by genre</h2>
+    <div class="controls">
+      <fieldset>
+        <legend>Measure</legend>
+        <label><input type="radio" name="measure" value="roi_median" checked> Median film</label>
+        <label><input type="radio" name="measure" value="roi_mean"> Mean</label>
+      </fieldset>
+      <label class="pick">Snapshot <select id="date"></select></label>
+    </div>
+    <div id="rows"></div>
+    <p class="note" id="reading" role="status"></p>
+    <p class="note">Return is revenue minus production budget, divided by the budget. It leaves out marketing and the cinemas' share, so it is not what an investor earned. A genre needs at least 10 films in a sample to be shown. A film counts in each of its genres.</p>
+  </section>
+  <section class="band dark" aria-labelledby="how">
+    <h2 id="how">How the numbers are made</h2>
+    <ol class="steps">
+      <li><strong>Load</strong> Films come from the TMDB API into PostgreSQL, once per sample.</li>
+      <li><strong>Clean</strong> dbt drops films with no budget or revenue on record.</li>
+      <li><strong>Test</strong> <span id="tests"></span> dbt tests must pass before a snapshot is saved.</li>
+      <li><strong>Save</strong> A job repeats this every month and commits the summary shown above.</li>
+    </ol>
+    <p><a class="button" href="dbt/">Open the dbt docs</a> <a href="https://github.com/dbechrakis/movie-analytics-data-pipeline">Code and write-up on GitHub</a></p>
+    <p class="note">The dbt docs show the models, their columns, the tests and how the tables depend on each other. They are built on invented films, so no figure in them is a finding.</p>
+  </section>
+</main>
+<footer class="band">
+  <img src="tmdb-logo.svg" alt="TMDB" height="14">
+  <p>This product uses the TMDB API but is not endorsed or certified by TMDB. By <a href="https://github.com/dbechrakis">Dimitris Bechrakis</a>.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
