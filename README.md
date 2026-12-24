@@ -1,16 +1,16 @@
-# Movie Industry Analytics Pipeline
+# Which Films Pay Back Their Budget?
 
 [![Code, tests and evidence](https://github.com/dbechrakis/movie-analytics-data-pipeline/actions/workflows/evidence.yml/badge.svg)](https://github.com/dbechrakis/movie-analytics-data-pipeline/actions/workflows/evidence.yml)
 
-**Which film genres pay back their budget? It depends on which films you look at.** An end-to-end pipeline from the TMDB API to PostgreSQL, tested dbt models and a Streamlit dashboard, built to measure how a common sampling shortcut distorts the answer.
+**It depends on which films you look at.** A data pipeline from the TMDB film database to PostgreSQL, tested dbt models and a dashboard, built to measure how one common shortcut distorts the answer.
 
 **[See the two samples side by side](https://dbechrakis.github.io/movie-analytics-data-pipeline/)** · [dbt docs](https://dbechrakis.github.io/movie-analytics-data-pipeline/dbt/)
 
-![Streamlit dashboard on a TMDB snapshot](docs/dashboard-preview.png)
+[![The page: return on budget by genre, for the top earners and for the most-voted films of each year](docs/page.png)](https://dbechrakis.github.io/movie-analytics-data-pipeline/)
 
 ## The finding
 
-Most quick analyses pull the highest-grossing films. That selects on the outcome.
+Most quick analyses take the highest-grossing films. That picks the winners first and then asks who wins.
 
 | Sample | Films | Median ROI | Genres leading on median ROI |
 |---|---:|---:|---|
@@ -18,10 +18,10 @@ Most quick analyses pull the highest-grossing films. That selects on the outcome
 | Most-voted films of each year | 429 | **3.25** | Romance, Horror, Drama |
 
 - **Picking by revenue inflates the median ROI by 78%** and reshuffles the genre ranking.
-- **The gap holds in every dated snapshot since 31 October 2026,** with 13 of 13 dbt tests passing on each.
+- **The gap holds in every monthly snapshot** since 31 October 2026.
 - **Means mislead here.** Horror's mean ROI is 33.6 against a median of 4.41, driven by a few low-budget hits.
 
-ROI here is a gross proxy: revenue minus production budget, over budget. It ignores marketing and distribution, so it is not investor return.
+ROI here is revenue minus production budget, over budget. It ignores marketing and distribution, so it is not what an investor earns.
 
 ## How it works
 
@@ -34,10 +34,9 @@ flowchart LR
     E --> F["Streamlit dashboard"]
 ```
 
-- **Two sampling profiles,** switched by one variable (`TMDB_SAMPLING`), so the bias is measured instead of only stated.
-- **Quality gates at every layer:** dbt schema and business-rule tests, source-response checks before data lands, and Python regression tests.
-- **CI runs the whole pipeline end to end** on a synthetic TMDB with planted placeholder values, for both profiles, on every push.
-- **A monthly workflow** reloads both profiles, runs the dbt tests and commits a dated summary to `snapshots/`.
+- **Both samples run through the same code,** so the distortion is measured and not only claimed.
+- **Every push runs the whole pipeline** on made-up films with planted bad values, and 13 dbt tests check the result.
+- **Every month** it reloads both samples and saves a dated summary in `snapshots/`.
 
 ## Run it
 
@@ -51,13 +50,10 @@ streamlit run app/streamlit_app.py
 
 ## Limits
 
-- Monthly snapshots of a slowly changing source are not independent replications.
-- Films without a reported budget or revenue are dropped, and they are not missing at random.
-- Each run replaces the raw tables. Only the dated aggregates in `snapshots/` keep history.
+- **Films without a reported budget or revenue are dropped,** and they are not a random part.
+- **Monthly snapshots repeat mostly the same films,** so they are not independent confirmations.
 
-## Go deeper
-
-[Full write-up and snapshot series](DETAILS.md) · [Architecture](docs/architecture.md) · [Validation](VALIDATION.md)
+**Go deeper:** [Full write-up and snapshot series](DETAILS.md) · [Architecture](docs/architecture.md) · [Validation](VALIDATION.md)
 
 <img src="docs/tmdb-logo.svg" alt="TMDB logo" height="16"> This product uses the TMDB API but is not endorsed or certified by TMDB. Data from [The Movie Database](https://www.themoviedb.org/) under the [TMDB API Terms of Use](https://www.themoviedb.org/api-terms-of-use).
 
