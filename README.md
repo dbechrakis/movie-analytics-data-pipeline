@@ -36,7 +36,7 @@ flowchart LR
 
 - **Both samples run through the same code,** so the distortion is measured and not only claimed.
 - **Every push runs the whole pipeline** on made-up films with planted bad values, and 13 dbt tests check the result.
-- **Every month** it reloads both samples and saves a dated summary in `snapshots/`.
+- **Every month** until December 2026 it reloaded both samples and saved a dated summary in `snapshots/`. The project is finished and archived.
 
 ## Run it
 
